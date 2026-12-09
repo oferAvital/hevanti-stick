@@ -1,0 +1,50 @@
+# stick.conf.example - copy to stick.conf and fill in. stick.conf is git-ignored; never publish it.
+#
+# build_boot.py bakes this file into the boot image (as /sbin/stick.conf). At run time
+# stick-start.sh reads the first one found of /cache/stick.conf, /etc/stick.conf, or a
+# stick.conf next to the script. Plain KEY=VALUE shell syntax.
+
+# ---- reverse SSH tunnel (SOCKS) to your server ----
+TUNNEL_HOST=your.server.example
+TUNNEL_USER=tunnel
+TUNNEL_PORT=22
+# Optional: address the SOCKS listener binds to on the server (empty = server default, loopback)
+TUNNEL_BIND_ADDR=
+# Listener port opened on the server; point your apps at a SOCKS5 proxy on this port
+TUNNEL_BIND_PORT=1081
+
+# ---- cellular fallback (QMI data call on rmnet0) ----
+APN=your.apn
+# Leave empty if your carrier needs no login
+APN_USER=
+APN_PASS=
+
+# ---- DNS and link checks ----
+# Extra resolvers written to resolv.conf after the gateway/carrier ones (names or leave empty)
+DNS1=
+DNS2=
+# Space separated IP addresses used to test that WiFi or cellular really reaches the internet
+# (pinged with temporary host routes). Empty = only the WiFi gateway is checked.
+CHECK_IPS=
+
+# ---- local networking ----
+# First three octets of the USB (RNDIS) network the stick offers to a PC; the stick is <prefix>.1
+USB_PREFIX=192.168.0
+# DHCP host name announced on WiFi
+STICK_HOSTNAME=stick
+
+# ---- SMS forwarding ----
+# Every incoming SMS is POSTed as JSON to this URL and deleted from the modem only after HTTP 2xx.
+# Empty = keep messages on the modem and only list them on http://<stick>:8080/sms.log
+SMS_FORWARD_URL=https://your.server.example/sms
+# Optional file (inside the image/cache) holding a Bearer key for SMS_FORWARD_URL
+SMS_FORWARD_KEY_FILE=
+
+# Optional second path: messages whose sender or text matches this grep -iE pattern are forwarded
+# as an SMS through an XML SMS gateway. Leave SMS_GW_URL empty to turn this off.
+SMS_GW_MATCH=
+SMS_GW_TO=
+SMS_GW_URL=
+SMS_GW_USER=
+SMS_GW_KEY_FILE=
+SMS_GW_SOURCE=

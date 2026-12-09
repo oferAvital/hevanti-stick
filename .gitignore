@@ -1,0 +1,22 @@
+# images and archives
+*.img
+*.tar.gz
+apk/
+
+# compiled binaries (only the source qmistick.c is tracked)
+/qmistick
+qmistick.*
+!qmistick.c
+
+# secrets and local configuration
+*.key
+*key*
+known_hosts
+wpa_supplicant.conf
+stick.conf
+
+# backups and caches
+*.bak
+*.pre-*
+__pycache__/
+*.pyc

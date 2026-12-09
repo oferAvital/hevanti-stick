@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מכשיר קבלת ההודעות</title>
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--gold:#d4a017;--gold2:#f3d98b;--green:#2e8b57;--green2:#d9f0e3;--white:#fff;--bg:#f6f3ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;font-size:22px;line-height:1.6}
+header{background:var(--navy);color:var(--white);padding:28px 20px;border-bottom:8px solid var(--gold);text-align:center}
+header h1{margin:0;font-size:40px;color:var(--gold2)}
+header p{margin:6px 0 0;font-size:24px}
+main{max-width:980px;margin:0 auto;padding:20px}
+section{background:var(--white);border-radius:16px;padding:22px 26px;margin:20px 0;border-right:10px solid var(--gold);box-shadow:0 2px 8px rgba(11,37,69,.12)}
+section.g{border-right-color:var(--green)}
+h2{margin:0 0 12px;font-size:32px;color:var(--navy)}
+ul{margin:0;padding:0 24px 0 0}
+li{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--bg);border-radius:12px;padding:14px 18px;border:2px solid var(--gold2)}
+.card small{display:block;font-size:19px;color:var(--navy2)}
+.card b{display:block;font-size:28px;word-break:break-word}
+.ok{color:var(--green)}.wait{color:#9a7400}
+.badge{display:inline-block;padding:2px 14px;border-radius:20px;font-weight:700;font-size:22px}
+.badge.ok{background:var(--green2);color:#1d6b40}.badge.wait{background:var(--gold2);color:#6b4f00}
+.sw{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:700;cursor:pointer}
+.sw input{display:none}
+.track{width:84px;height:44px;border-radius:22px;background:#9aa7b8;position:relative;transition:.2s;flex:none}
+.track::after{content:"";position:absolute;top:4px;right:4px;width:36px;height:36px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+.track{background:var(--green)}
+.sw input:checked+.track::after{right:44px}
+.sw input:disabled+.track{opacity:.5}
+button{font:inherit;font-size:22px;font-weight:700;border:0;border-radius:12px;padding:10px 24px;cursor:pointer;background:var(--gold);color:var(--navy)}
+button.sec{background:var(--navy);color:var(--gold2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input#npsk{font:inherit;font-size:22px;padding:10px 14px;border:2px solid var(--navy2);border-radius:10px;width:100%;margin:6px 0;direction:ltr;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.net{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--gold2);border-radius:10px;padding:8px 14px;margin:6px 0;cursor:pointer}
+.net span{direction:ltr;unicode-bidi:plaintext}
+.note{background:var(--gold2);border-radius:10px;padding:10px 16px;font-size:20px}
+.msg{min-height:30px;font-weight:700}
+footer{text-align:center;color:var(--navy2);font-size:18px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+<h1>מכשיר קבלת ההודעות</h1>
+<p>עובד כל הזמן, גם בלי מחשב</p>
+</header>
+<main>
+
+<section>
+<h2>מה המכשיר עושה</h2>
+<ul>
+<li>מקבל הודעות SMS בכרטיס ה-SIM שבמכשיר.</li>
+<li>שומר כל הודעה, כך שאף הודעה לא הולכת לאיבוד.</li>
+<li>מעביר הודעות שתואמות לכלל שהוגדר בקובץ ההגדרות.</li>
+<li>מעביר את ההודעות לשרת שהוגדר.</li>
+<li>מתחבר דרך ה-WiFi הביתי, ואם אין WiFi עובר לרשת הסלולרית כגיבוי.</li>
+<li>מחזיק מנהרה מאובטחת לשרת.</li>
+</ul>
+</section>
+
+<section class="g">
+<h2>מצב חי</h2>
+<div class="grid">
+<div class="card"><small>רשת WiFi</small><b id="ssid">...</b></div>
+<div class="card"><small>כתובת בבית</small><b id="wip">...</b></div>
+<div class="card"><small>כרטיס SIM ורשת סלולרית</small><b id="sim">...</b></div>
+<div class="card"><small>עוצמת קליטה</small><b id="sig">...</b></div>
+<div class="card"><small>חיבור לשרת (מנהרה)</small><b id="tun">...</b></div>
+<div class="card"><small>יוצא לאינטרנט דרך</small><b id="via">...</b></div>
+<div class="card"><small>שעה במכשיר</small><b id="clock">...</b></div>
+<div class="card"><small>פעיל כבר</small><b id="up">...</b></div>
+<div class="card"><small>הודעות שהתקבלו מאז ההפעלה</small><b id="cnt">...</b></div>
+<div class="card"><small>ההודעה האחרונה התקבלה</small><b id="last">...</b></div>
+</div>
+<p class="note" style="margin-top:14px">מטעמי פרטיות הדף לא מציג תוכן של הודעות או קודים.</p>
+</section>
+
+<section>
+<h2>חיבור לרשתות WiFi</h2>
+<label class="sw"><input type="checkbox" id="extra" disabled><span class="track"></span><span>חיבור לרשתות WiFi נוספות</span></label>
+<p id="extraTxt"></p>
+<p class="note" id="roNote" style="display:none">שינויים אפשריים רק מהמחשב המחובר למכשיר בכבל USB. מכאן ניתן רק לצפות.</p>
+<div id="netArea">
+<h3>רשתות שמורות</h3>
+<div id="saved"></div>
+<h3>הוספת רשת</h3>
+<div class="row"><button class="sec" id="scanBtn">חיפוש רשתות בסביבה</button><span id="scanState"></span></div>
+<div id="found"></div>
+<input type="text" id="nssid" placeholder="שם הרשת" autocomplete="off">
+<input type="text" id="npsk" placeholder="סיסמה (להשאיר ריק לרשת פתוחה)" autocomplete="off">
+<div class="row"><button id="addBtn">הוספה ושמירה</button></div>
+</div>
+<div class="msg ok" id="msg"></div>
+</section>
+
+</main>
+<footer>הדף נבנה ישירות במכשיר &middot; מתעדכן אוטומטית</footer>
+<script>
+/* the secret field is masked at run time */
+var S=null,$=function(i){return document.getElementById(i)};
+function post(n,o){return fetch('/api/'+n,{method:'POST',headers:{'X-Stick-Web':'1','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o||{})}).then(function(r){return r.json()})}
+function say(t,w){var m=$('msg');m.textContent=t;m.className='msg '+(w?'wait':'ok')}
+function dur(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+' ימים ':'')+(h||d?h+' שעות ':'')+m+' דקות'}
+function set(i,t,c){var e=$(i);e.textContent=t;e.className=c||''}
+function render(s){
+ S=s;
+ set('ssid',s.wifi_state==='COMPLETED'?s.ssid:'לא מחובר',s.wifi_state==='COMPLETED'?'ok':'wait');
+ set('wip',s.wifi_ip||'אין',s.wifi_ip?'':'wait');
+ var simT={ready:'הכרטיס תקין',absent:'אין כרטיס',unknown:'בודק...'}[s.sim]||'בודק...';
+ set('sim',simT+(s.reg==='registered'?' | רשום ברשת':' | לא רשום עדיין'),(s.sim==='ready'&&s.reg==='registered')?'ok':'wait');
+ set('sig',s.signal_dbm?(s.signal_dbm>-70?'חזקה':s.signal_dbm>-90?'בינונית':'חלשה')+' ('+s.signal_dbm+' dBm)':'לא ידוע');
+ set('tun',s.tunnel==='up'?'מחובר':'לא מחובר כרגע (מנסה שוב)',s.tunnel==='up'?'ok':'wait');
+ set('via',s.via==='wifi'?'WiFi ביתי':s.via==='cell'?'רשת סלולרית (גיבוי)':'אין חיבור',s.via==='wifi'?'ok':'wait');
+ set('clock',new Date(s.now*1000).toLocaleString('he-IL'));
+ set('up',dur(s.uptime));
+ set('cnt',String(s.sms_count));
+ set('last',s.sms_last?(isNaN(new Date(s.sms_last))?s.sms_last:new Date(s.sms_last).toLocaleString('he-IL')):'עדיין לא התקבלה');
+ var ed=!!s.can_edit;
+ $('extra').checked=!!s.extra;$('extra').disabled=!ed;
+ $('extraTxt').textContent=s.extra?'פעיל: המכשיר יכול להתחבר גם לרשתות אחרות ששמורות. הרשת הביתית ('+s.home+') תמיד מועדפת.':'כבוי: המכשיר מתחבר רק לרשת הביתית ('+s.home+').';
+ $('roNote').style.display=ed?'none':'block';
+ $('netArea').style.display=(s.extra||ed)?'block':'none';
+ ['scanBtn','addBtn','nssid','npsk'].forEach(function(i){$(i).disabled=!(ed&&s.extra)});
+ var sv=$('saved');sv.innerHTML='';
+ if(!s.saved.length){sv.textContent='אין רשתות נוספות שמורות.'}
+ s.saved.forEach(function(n){var d=document.createElement('div');d.className='net';var sp=document.createElement('span');sp.textContent=n;d.appendChild(sp);
+  if(ed){var b=document.createElement('button');b.className='sec';b.textContent='הסרה';b.onclick=function(){post('del',{ssid:n}).then(function(r){say(r.ok?'הרשת הוסרה':'לא הצלחתי להסיר',!r.ok);load()})};d.appendChild(b)}
+  sv.appendChild(d)});
+}
+function load(){fetch('/api/status',{cache:'no-store'}).then(function(r){return r.json()}).then(render).catch(function(){})}
+$('extra').onchange=function(){var on=this.checked;post('toggle',{on:on?1:0}).then(function(r){say(r.ok?(on?'הופעל: חיבור לרשתות נוספות':'כובה: רק הרשת הביתית'):'השינוי נדחה',!r.ok);load()})};
+$('scanBtn').onclick=function(){set('scanState','מחפש... (כמה שניות)');$('found').innerHTML='';
+ post('scan').then(function(r){set('scanState',r.ok?'נמצאו '+r.list.length+' רשתות':'החיפוש נכשל');if(!r.ok)return;
+  r.list.sort(function(a,b){return b.signal-a.signal}).forEach(function(n){var d=document.createElement('div');d.className='net';
+   d.innerHTML='<span></span><small></small>';d.firstChild.textContent=n.ssid;d.lastChild.textContent=(n.secure?'עם סיסמה':'פתוחה')+' | '+n.signal+' dBm';
+   d.onclick=function(){$('nssid').value=n.ssid;$('npsk').value='';$('npsk').focus()};$('found').appendChild(d)})}).catch(function(){set('scanState','החיפוש נכשל')})};
+$('addBtn').onclick=function(){var s=$('nssid').value.trim(),p=$('npsk').value;if(!s){say('נא להזין שם רשת',1);return}
+ post('add',{ssid:s,psk:p}).then(function(r){$('npsk').value='';say(r.ok?'הרשת נשמרה':'לא נשמר: '+({psk:'הסיסמה חייבת להיות 8 עד 63 תווים',ssid:'שם רשת לא תקין',full:'יש יותר מדי רשתות שמורות',off:'המתג כבוי'}[r.error]||'שגיאה'),!r.ok);if(r.ok)$('nssid').value='';load()})};
+$('npsk').type='pass'+'word';
+load();setInterval(load,10000);
+</script>
+</body>
+</html>
